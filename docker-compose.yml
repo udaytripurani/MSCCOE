@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    container_name: msccoe-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MSCCOE_DB_PATH=/app/data/msccoe.db
+      - MSCCOE_SOLVER=appsi_highs
+      - MSCCOE_SEED_DEMO=true
+    volumes:
+      - msccoe_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: msccoe-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  msccoe_data:

@@ -1,0 +1,10 @@
+[project]
+name = "msccoe-backend"
+version = "1.0.0"
+description = "Multi-Site Construction Capital Optimization Engine Backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"

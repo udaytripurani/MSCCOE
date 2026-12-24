@@ -1,0 +1,45 @@
+const STATUS_MAP = {
+  optimal: { cls: 'badge-success', label: 'Optimal' },
+  feasible: { cls: 'badge-info', label: 'Feasible' },
+  approved: { cls: 'badge-success', label: 'Approved' },
+  verified: { cls: 'badge-success', label: 'Verified' },
+  waived: { cls: 'badge-info', label: 'Waived' },
+  completed: { cls: 'badge-success', label: 'Completed' },
+  handed_over: { cls: 'badge-success', label: 'Handed Over' },
+  handover_ready: { cls: 'badge-success', label: 'Ready' },
+  scheduled: { cls: 'badge-info', label: 'Scheduled' },
+  active: { cls: 'badge-info', label: 'Active' },
+  confirmed: { cls: 'badge-success', label: 'Confirmed' },
+  paid: { cls: 'badge-success', label: 'Paid' },
+  pending_approval: { cls: 'badge-warning', label: 'Pending Approval' },
+  pending: { cls: 'badge-warning', label: 'Pending' },
+  in_progress: { cls: 'badge-info', label: 'In Progress' },
+  partially_paid: { cls: 'badge-warning', label: 'Partial' },
+  high: { cls: 'badge-info', label: 'High' },
+  medium: { cls: 'badge-warning', label: 'Medium' },
+  low: { cls: 'badge-neutral', label: 'Low' },
+  critical: { cls: 'badge-danger', label: 'Critical' },
+  infeasible: { cls: 'badge-danger', label: 'Infeasible' },
+  validation_failed: { cls: 'badge-danger', label: 'Validation Failed' },
+  rejected: { cls: 'badge-danger', label: 'Rejected' },
+  blocked: { cls: 'badge-danger', label: 'Blocked' },
+  error: { cls: 'badge-danger', label: 'Error' },
+  time_limit: { cls: 'badge-warning', label: 'Time Limit' },
+  simulation: { cls: 'badge-neutral', label: 'Simulation' },
+  superseded: { cls: 'badge-neutral', label: 'Superseded' },
+  deferred: { cls: 'badge-neutral', label: 'Deferred' },
+  paused: { cls: 'badge-warning', label: 'Paused' },
+  not_started: { cls: 'badge-neutral', label: 'Not Started' },
+  expected: { cls: 'badge-info', label: 'Expected' },
+  received: { cls: 'badge-success', label: 'Received' },
+  delayed: { cls: 'badge-warning', label: 'Delayed' },
+  cancelled: { cls: 'badge-danger', label: 'Cancelled' },
+};
+
+export function StatusBadge({ status, label }) {
+  const entry = STATUS_MAP[String(status || '').toLowerCase()] || {
+    cls: 'badge-neutral',
+    label: status || '—',
+  };
+  return <span className={`badge ${entry.cls}`}>{label || entry.label}</span>;
+}
